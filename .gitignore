@@ -1,0 +1,7 @@
+build/
+__pycache__/
+*.p12
+*.jks
+*.keystore
+*.base64
+fdroid-keystore-passwort.txt

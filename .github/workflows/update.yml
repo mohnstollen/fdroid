@@ -1,0 +1,108 @@
+# Holt die APKs aus den GitHub-Releases der Apps (apps.yml), baut daraus ein
+# signiertes F-Droid-Repo und veröffentlicht es auf GitHub Pages.
+# Veröffentlicht wird nur, wenn sich etwas geändert hat (neue Version, apps.yml, Skript).
+name: F-Droid-Repo aktualisieren
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Alle 3 Stunden nach neuen Releases schauen
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Auch ohne Änderungen neu veröffentlichen'
+        type: boolean
+        default: false
+  # Optional: eine App kann nach ihrem Release sofort ein Update anstoßen (siehe README)
+  repository_dispatch:
+    types: [app-release]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fdroid-repo
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.build.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: fdroidserver installieren
+        run: pip install -r requirements.txt
+
+      - name: Signierschlüssel aus Secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASS" ]; then
+            echo "::error::Die Secrets FDROID_KEYSTORE_BASE64 und FDROID_KEYSTORE_PASS fehlen – siehe README, „Einrichten“."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/fdroid-keystore.p12"
+          echo "FDROID_KEYSTORE=$RUNNER_TEMP/fdroid-keystore.p12" >> "$GITHUB_ENV"
+
+      - name: APKs laden und Repo bauen
+        id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: |
+          # apksigner aus dem vorinstallierten Android-SDK prüft die App-Signaturen
+          BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          export PATH="$ANDROID_HOME/build-tools/$BT:$PATH"
+          python scripts/build_repo.py $FORCE
+
+      - name: Zusammenfassung
+        if: always()
+        run: |
+          if [ "${{ steps.build.outputs.changed }}" = "true" ]; then
+            echo "Neuer Stand wird veröffentlicht: ${{ steps.build.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"
+          elif [ "${{ steps.build.outputs.changed }}" = "false" ]; then
+            echo "Keine Änderungen – nichts zu veröffentlichen." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.build.outputs.changed == 'true'
+        with:
+          path: build/site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  # GitHub schaltet zeitgesteuerte Workflows nach 60 Tagen ohne Commits ab.
+  # Das erneute Aktivieren über die API setzt diese Frist zurück.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/enable"

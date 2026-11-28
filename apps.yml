@@ -1,0 +1,49 @@
+# Einstellungen des F-Droid-Repos und Liste der Apps.
+#
+# Die APKs werden bei jedem Lauf aus den GitHub-Releases der unten genannten
+# Repos geladen. Paketname und Version liest das Skript direkt aus der APK,
+# Lizenz, Quellcode-Link und Kurzbeschreibung aus dem GitHub-Repo.
+# Alles mit "#" davor ist optional.
+
+repo:
+  name: Mohnstollens F-Droid-Repo
+  description: >-
+    Meine Android-Apps, automatisch aus den GitHub-Releases übernommen.
+  # Wie viele Versionen je App angeboten werden (ältere zum Zurückwechseln).
+  versions: 3
+  # Adresse des Repos. Ohne Angabe: https://<besitzer>.github.io/<repo>/repo
+  # url: https://example.org/fdroid/repo
+
+apps:
+  - github: mohnstollen/regenradar
+    apk: wetter.apk              # Name der APK im Release (Platzhalter * erlaubt)
+    categories: [Internet]
+    changelog: true              # Release-Text als „Neu in dieser Version“ zeigen
+
+  - github: mohnstollen/aufgaben
+    apk: aufgaben.apk
+    categories: [Time]
+
+  - github: mohnstollen/spritpreise
+    apk: spritpreise.apk
+    categories: [Navigation]
+
+  - github: mohnstollen/beer
+    apk: beer-tracker.apk
+    categories: [Sports & Health]
+
+# Mögliche Felder je App:
+#   github:      besitzer/repo (Pflicht)
+#   apk:         Dateiname oder Muster der APK im Release, Standard "*.apk"
+#   id:          erwarteter Paketname; APKs mit anderem Paketnamen werden abgelehnt
+#   name:        Anzeigename (Standard: Name aus der APK)
+#   summary:     Kurzbeschreibung, max. 80 Zeichen (Standard: Beschreibung des GitHub-Repos)
+#   description: lange Beschreibung (Standard: wie summary)
+#   categories:  F-Droid-Kategorien, z. B. Connectivity, Development, Games, Graphics,
+#                Internet, Money, Multimedia, Navigation, Phone & SMS, Reading,
+#                Science & Education, Security, Sports & Health, System, Theming, Time, Writing
+#   license:     SPDX-Kennung, falls GitHub keine Lizenz erkennt
+#   icon:        Bilddatei im App-Repo (z. B. icons/icon-512.png) oder URL, falls das Icon
+#                aus der APK nicht passt
+#   prerelease:  true = auch Vorab-Releases übernehmen (Standard false)
+#   changelog:   true = Release-Text als Änderungsliste übernehmen (Standard false)
