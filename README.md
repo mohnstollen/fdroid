@@ -19,10 +19,9 @@ tippen. Alternativ kann man in F-Droid unter *Einstellungen → Repositorys → 
 von dieser Seite scannen. Auf der Seite stehen auch die Adresse und der Fingerabdruck.
 Neo Store und Droid-ify funktionieren genauso.
 
-Die Adresse und den Fingerabdruck hier eintragen, sobald der Schlüssel erzeugt ist:
-
 - Adresse: `https://mohnstollen.github.io/fdroid/repo`
-- Fingerabdruck (SHA-256): `…`
+- Fingerabdruck (SHA-256): `1AD258B086A0E94F225940FAD432EFB98601EFE037CC1061ED809DBD27D4965C`
+- Direktlink: https://mohnstollen.github.io/fdroid/repo?fingerprint=1AD258B086A0E94F225940FAD432EFB98601EFE037CC1061ED809DBD27D4965C
 
 ## Einrichten (einmalig)
 
