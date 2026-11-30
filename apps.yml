@@ -32,6 +32,23 @@ apps:
     apk: beer-tracker.apk
     categories: [Sports & Health]
 
+  # News und Podfang kommen aus einem Repo; jede App hat eigene Releases (news-v…, podfang-v…)
+  - github: mohnstollen/news
+    apk: news.apk
+    id: io.github.mohnstollen.news
+    summary: RSS- und Atom-Reader mit Nextcloud-Sync, offline lesbar
+    categories: [Reading]
+    icon: fdroid/news-icon.png     # die App hat nur ein Vektor-Icon
+    changelog: true
+
+  - github: mohnstollen/news
+    apk: podfang.apk
+    id: io.github.mohnstollen.podfang
+    summary: Podcast-App mit Warteschlange, Nextcloud-Sync und Player-Widget
+    categories: [Multimedia]
+    icon: fdroid/podfang-icon.png
+    changelog: true
+
 # Mögliche Felder je App:
 #   github:      besitzer/repo (Pflicht)
 #   apk:         Dateiname oder Muster der APK im Release, Standard "*.apk"

@@ -123,17 +123,24 @@ def get_apk_id(path):
     return common.get_apk_id(str(path))
 
 
+def iter_releases(gh, pages=3):
+    """Releases, neueste zuerst. Mehrere Seiten, weil sich mehrere Apps ein Repo teilen können."""
+    for page in range(1, pages + 1):
+        batch = api(f"/repos/{gh}/releases?per_page=100&page={page}")
+        yield from batch
+        if len(batch) < 100:
+            return
+
+
 def collect_app(app, versions, repo_dir, meta_dir, tmp_dir):
     """Lädt die neuesten APKs einer App und schreibt ihre Metadaten."""
     gh = app["github"]
     pattern = app.get("apk", "*.apk")
     log(f"\n== {gh} ({pattern})")
     info = api(f"/repos/{gh}")
-    releases = api(f"/repos/{gh}/releases?per_page=30")
-
     found = []  # (versionCode, versionName, Datei, Release)
     appid = None
-    for rel in releases:
+    for rel in iter_releases(gh):
         if len(found) >= versions:
             break
         if rel.get("draft") or (rel.get("prerelease") and not app.get("prerelease")):
