@@ -19,24 +19,76 @@ apps:
     apk: wetter.apk              # Name der APK im Release (Platzhalter * erlaubt)
     categories: [Internet]
     changelog: true              # Release-Text als „Neu in dieser Version“ zeigen
+    summary: Wetter, Regenradar und DWD-Warnungen mit Benachrichtigungen
+    description: |
+      Wetter-App mit Regenradar, Vorhersagen der Wettermodelle von DWD und ECMWF und amtlichen Wetterwarnungen.
+
+      • Aktuelles Wetter von Messstationen, stündliche Vorhersage und 10-Tage-Übersicht
+      • Vorhersagediagramm von 6 Stunden bis 15 Tage; „Automatisch“ wählt das jeweils feinste Modell (ICON-D2, ICON-EU, MOSMIX, ECMWF IFS)
+      • Regenradar und Karten, darunter eine Schneehöhen-Karte für Europa
+      • Wetterwarnungen des DWD und über MeteoAlarm auch im Ausland
+      • Benachrichtigungen bei Regen in Kürze, neuen Warnungen sowie abends bei Frost oder Glätte in der Nacht
+      • Luftqualität mit allen Schadstoffen und Vergleich mit den WHO-Richtwerten
+      • Favoriten, GPS-Standort, helles und dunkles Design
+
+      Kein Konto, keine Werbung. Die Daten kommen direkt von den Wetterdiensten und Open-Meteo.
 
   - github: mohnstollen/aufgaben
     apk: aufgaben.apk
     categories: [Time]
+    summary: Aufgabenliste mit Erinnerungen, Listen-Vorlagen und Nextcloud-Sync
+    description: |
+      Aufgaben-App, die offline funktioniert. Die Daten liegen nur auf dem Gerät, ohne Konto und ohne Tracking. Auf Wunsch synchronisiert sie über die eigene Nextcloud, auch mit Nextcloud Tasks.
+
+      • Aufgaben mit Fälligkeit, Priorität, Tags und Notiz, nach Fälligkeit gruppiert (Überfällig, Heute, Morgen, …)
+      • Schnelleingabe im todo.txt-Stil und Schnellaufgaben als reiner Text
+      • Wiederkehrende Aufgaben und zuverlässige Erinnerungen mit „Erledigt“ und „1 Std. später“
+      • Listen-Vorlagen, zum Beispiel Packlisten, mit Checkliste und Fortschritt im Widget
+      • Wischen zum Abhaken oder Löschen, mit Rückgängig
+      • Suchen, Filtern, Sortieren; helles und dunkles Design
+      • Export und Import als JSON-Backup oder todo.txt
 
   - github: mohnstollen/spritpreise
     apk: spritpreise.apk
     categories: [Navigation]
+    summary: Aktuelle Spritpreise in der Nähe, mit Favoriten und Umwegrechner
+    description: |
+      Zeigt die aktuellen Preise für E5, E10 und Diesel an Tankstellen in der Nähe, als Liste und auf der Karte. Die Daten stammen von Tankerkönig.de (Markttransparenzstelle für Kraftstoffe).
+
+      • Tankstellen in der Nähe oder entlang einer Route
+      • Favoriten für die eigenen Stamm-Tankstellen
+      • Umwegrechner: lohnt sich die günstigere Tankstelle, wenn man den Umweg mitrechnet?
+      • Preisalarm
+      • Verkehrsmeldungen auf der Route (TomTom)
+      • Karte offline in der App enthalten (Leaflet)
 
   - github: mohnstollen/beer
     apk: beer-tracker.apk
     categories: [Sports & Health]
+    summary: Bier-Tastings festhalten und Kasten-Konsum und Vorrat im Blick behalten
+    description: |
+      Persönliches Notizbuch für Bier: Tastings dokumentieren und den Verbrauch aus dem Kasten sowie den Vorrat verfolgen. Läuft komplett offline, alle Daten bleiben auf dem Gerät. Mehrere Geräte lassen sich optional über die eigene Nextcloud synchronisieren.
+
+      • Tastings mit Bewertung und Notizen
+      • Kasten-Konsum und Vorrat tracken
+      • Barcode-Scanner zum schnellen Erfassen
+      • Export über das Teilen-Menü, JSON-Export und -Import
 
   # News und Podfang kommen aus einem Repo; jede App hat eigene Releases (news-v…, podfang-v…)
   - github: mohnstollen/news
     apk: news.apk
     id: io.github.mohnstollen.news
     summary: RSS- und Atom-Reader mit Nextcloud-Sync, offline lesbar
+    description: |
+      Feed-Reader für RSS und Atom. Alles liegt in einer lokalen Datenbank und ist offline lesbar. Auf Wunsch synchronisiert die App über die eigene Nextcloud.
+
+      • Feeds hinzufügen (bei einer normalen Website wird der Feed gesucht), in Ordner sortieren, OPML-Import und -Export
+      • Alle Einträge, einzelne Feeds oder Gemerkte; Schnellfilter für Ungelesene, die letzten drei Stunden und Ordner
+      • Gelesen-Status automatisch beim Vorbeiscrollen; gelesene Einträge räumen sich nach einstellbarer Zeit auf
+      • Archiv per Wischen, Merken, Notizen und Teilen
+      • Volltext der verlinkten Seite pro Eintrag oder automatisch pro Feed
+      • Aktualisierung im Hintergrund, auf Wunsch nur im WLAN
+      • Widget mit den neuesten ungelesenen Artikeln aller Feeds, eines Ordners oder eines Feeds
     categories: [Reading]
     icon: fdroid/news-icon.png     # die App hat nur ein Vektor-Icon
     changelog: true
@@ -45,6 +97,16 @@ apps:
     apk: podfang.apk
     id: io.github.mohnstollen.podfang
     summary: Podcast-App mit Warteschlange, Nextcloud-Sync und Player-Widget
+    description: |
+      Podcast-App mit Eingang, Warteschlange und Archiv. Auf Wunsch synchronisiert sie über die eigene Nextcloud.
+
+      • Neue Folgen landen unter „Neu“; per Wischen in die Warteschlange oder ins Archiv
+      • Automatische Downloads pro Podcast, standardmäßig nur im WLAN; gehörte Folgen werden auf Wunsch gelöscht
+      • Player mit Geschwindigkeit (0,8× bis 2×), 10 s zurück / 30 s vor, Kapiteln und Sleep-Timer
+      • Steuerung über Benachrichtigung, Sperrbildschirm, Kopfhörer und Bluetooth
+      • Widget für den Startbildschirm mit laufender Folge und Warteschlange
+      • Statistik zur Hörzeit und Podcasts entdecken über den Katalog von Apple (nur auf Knopfdruck, ohne Konto)
+      • OPML-Import und -Export
     categories: [Multimedia]
     icon: fdroid/podfang-icon.png
     changelog: true
