@@ -111,6 +111,27 @@ apps:
     icon: fdroid/podfang-icon.png
     changelog: true
 
+  - github: mohnstollen/timer
+    apk: timer-*.apk             # z. B. timer-1.0.0-12.apk
+    id: io.github.mohnstollen.timer
+    categories: [Time]
+    icon: fdroid/timer-icon.png  # die App hat nur ein Vektor-Icon
+    changelog: true
+    summary: Timer mit Presets, Countdown bis Uhrzeit, Pomodoro und Widget
+    description: |
+      Schlanke Timer-App: Presets mit einem Tipp starten, bis zu einer Uhrzeit herunterzählen oder im Pomodoro-Rhythmus arbeiten. Der Alarm klingelt zuverlässig, auch bei gesperrtem Handy, im Energiesparmodus und nach einem Neustart.
+
+      • Presets als Kacheln mit Name, Dauer, Emoji, Farbe, Ton und Vibration; Reihenfolge per Drag & Drop
+      • Schnell-Timer: Dauer per Scrollrad wählen, ohne zu speichern
+      • Bis Uhrzeit: zeigt vorher „noch 18 min – bis 09:00“, liegt die Uhrzeit schon zurück, zählt er bis morgen
+      • Mehrere Timer gleichzeitig mit Pause, +1 min und Stopp, auch in der Benachrichtigung und auf dem Sperrbildschirm
+      • Alarm im Vollbild über die Wecker-Lautstärke, mit +1 / +5 min und automatischem Beenden; System-Töne oder eigene Audiodatei
+      • Pomodoro mit einstellbaren Phasen und Tagesstatistik
+      • Homescreen-Widget mit laufenden Timern und frei wählbaren Presets
+      • Material You und Dark Mode
+
+      Komplett offline, ohne Konto, ohne Werbung und ohne Tracking.
+
 # Mögliche Felder je App:
 #   github:      besitzer/repo (Pflicht)
 #   apk:         Dateiname oder Muster der APK im Release, Standard "*.apk"

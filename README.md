@@ -11,6 +11,7 @@ F-Droid-Index und veröffentlicht alles auf **GitHub Pages**.
 | Aufgaben | [mohnstollen/aufgaben](https://github.com/mohnstollen/aufgaben) | `aufgaben.apk` |
 | Spritpreise | [mohnstollen/spritpreise](https://github.com/mohnstollen/spritpreise) | `spritpreise.apk` |
 | Beer Tracker | [mohnstollen/beer](https://github.com/mohnstollen/beer) | `beer-tracker.apk` |
+| Timer | [mohnstollen/timer](https://github.com/mohnstollen/timer) | `timer-*.apk` |
 
 ## Repo in F-Droid hinzufügen
 
